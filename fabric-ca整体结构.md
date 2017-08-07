@@ -50,7 +50,7 @@ server端初始化配置、初始化指令、执行指令。
 这个文档很重要，详细的介绍了fabric-ca的安装配置、使用。
 
 ## 5. images包
-含有一个fabric-ca-fvt目录，**不过还没看懂是干嘛用的？**
+含有一个fabric-ca-fvt目录，一些跟 Docker 镜像生成相关的配置和脚本。主要包括各个镜像的 Dockerfile.in 文件。这些文件是生成 Dockerfile 的模板。**不过还没看懂是干嘛用的？**
 
 ## 6. lib包，特别重要
 包含了dbutil、ldap、spi、tcert、tls包，以及一些ca、client、server的配置、链接、处理异常的文件。
