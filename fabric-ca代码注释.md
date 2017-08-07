@@ -34,7 +34,7 @@
     Name：想要撤销证书的用户名称，该字段可省略
     Serial：要撤销的证书的序列号，该字段可省略
     AKI：将要被撤销证书的AKI(Authority Key Identifier)，该字段可省略
-    Reason：撤销证书的原因，该字段可省略默认值为0，其他有效值参考 [https://godoc.org/golang.org/x/crypto/ocsp]
+    Reason：撤销证书的原因，该字段可省略默认值为0，其他有效值参考[https://godoc.org/golang.org/x/crypto/ocsp](https://godoc.org/golang.org/x/crypto/ocsp)
     CAName：想要连接的CA的名称，该字段可省略	
 ## 6）GetTCertBatchRequest，为identity.GetTCertBatch提供输入。
 identity.GetTCertBatch在fabric-ca/lib/identity.go中，为当前identity返回一批Tcerts。
