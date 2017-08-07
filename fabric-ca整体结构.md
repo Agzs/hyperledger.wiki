@@ -21,5 +21,6 @@ server端初始化配置、初始化指令、执行指令。
 * main.go <br>
 基本上同client的main.go功能相同，只不过操作对象是server，此外该文件还含有一个getServer()函数，为init和start命令获取服务器。
 * start.go <br>
+初始化并启动server。
 
 ## docker包
