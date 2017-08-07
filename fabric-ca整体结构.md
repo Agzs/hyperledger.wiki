@@ -11,7 +11,15 @@ fabric-ca：即原先fabric v0.6中的 membersrvc，现独立成一个新的项�
 * 定义了rootCmd变量，rootCmd是Hyperledger Fabric CA客户端的基本命令；
 * init初始化函数，进行client配置
 * RunMain函数，fabric-ca-client主函数
-* checkAndEnableProfiling函数，检查FABRIC_CA_CLIENT_PROFILE_MODE环境变量，如果设置为“cpu”，则启用cpu分析; 如果将其设置为“heap”，则会启用堆分析
+* checkAndEnableProfiling函数，检查FABRIC_CA_CLIENT_PROFILE_MODE环境变量，如果设置为“cpu”，则启用cpu分析; 如果将其设置为“heap”，则会启用堆分析<br>
+**`Fabric CA Client`**<br>
+   1. `Enrolling the bootstrap identity`<br>
+   2. `Registering a new identity`<br>
+   3. `Enrolling a peer identity`<br>
+   4. `Reenrolling an identity`<br>
+   5. `Revoking a certificate or identity`<br>
+   6. `Enabling TLS`<br>
+   7. `Contact specific CA instance`<br>
 ### fabric-ca-server
 含有server的config.go、init.go、main.go、start.go，还有个Apache v2.0 的license文件，**干啥用的？**
 * config.go <br>
@@ -21,24 +29,39 @@ server端初始化配置、初始化指令、执行指令。
 * main.go <br>
 基本上同client的main.go功能相同，只不过操作对象是server，此外该文件还含有一个getServer()函数，为init和start命令获取服务器。
 * start.go <br>
-初始化并启动server。
+初始化并启动server。<br>
+**`Fabric CA Server`**<br>
+   1. `Initializing the server`<br>
+   2. `Starting the server`<br>
+   3. `Configuring the database`<br>
+   4. `Configuring LDAP`<br>
+   5. `Setting up a cluster`<br>
+   6. `Setting up multiple CAs`<br>
+   7. `Enrolling an intermediate CA`<br>
 
 ## 3. docker包
 含有两个docker-compose.yml文件，一个是样例，一个用来运行服务器。另外含有README.md文件，介绍使用方法。
 * examples/client-server-flow下docker-compose.yml，此示例通用客户端和服务器流。
 * 服务器目录包含一个docker-compose.yml文件来运行fabric-ca-server。
 
-## 4. doc包
-含有
-*   <br>
+## 4. docs包
+含有一些css、html文件，以及一些说明文档。
+* users-guide.rst <br>
+这个文档很重要，详细的介绍了fabric-ca的安装配置、使用。
 
 ## 5. images包
+含有一个fabric-ca-fvt目录，**不过还没看懂是干嘛用的？**
 
-*   <br>
-
-## 6. lib包
-
-*   <br>
+## 6. lib包，特别重要
+包含了dbutil、ldap、spi、tcert、tls包，以及一些ca、client、server的配置、链接、处理异常的文件。
+* dbutil包 <br>
+* ldap包 <br>
+* spi包 <br>
+* tcert包 <br>
+* tls包 <br>
+* ca <br>
+* client <br>
+* server <br>
 
 ## 7. release_notes包
 
@@ -61,8 +84,12 @@ server端初始化配置、初始化指令、执行指令。
 *   <br>
 
 ## 12. vendor包
-
-*   <br>
+管理包依赖<br>
+查找依赖包路径的解决方案如下：<br>
+* 当前包下的vendor目录。 <br>
+* 向上级目录查找，直到找到src下的vendor目录。 <br>
+* 在GOPATH下面查找依赖包。 <br>
+* 在GOROOT目录下查找 <br>
 
 ## 13. 其他文件
 
