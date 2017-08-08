@@ -20,8 +20,8 @@ fabric-ca：即原先fabric v0.6中的 membersrvc，现独立成一个新的项�
    5. `Revoking a certificate or identity`<br>
    6. `Enabling TLS`<br>
    7. `Contact specific CA instance`<br>
-### fabric-ca-server
-含有server的config.go、init.go、main.go、start.go，还有个Apache v2.0 的license文件，Apache 2 许可文件。
+### fabric-ca-server包
+定义了server端的指令，含有server的config.go、init.go、main.go、start.go，还有个Apache v2.0 的license文件，Apache 2 许可文件。
 * config.go <br>
 定义了一些server端使用的变量、配置信息说明、初始化配置文件的函数configInit()和createDefaultConfigFile()、获取CA的函数getCAName（）。
 * init.go <br>
@@ -53,7 +53,7 @@ server端初始化配置、初始化指令、执行指令。
 含有一个fabric-ca-fvt目录，一些跟 Docker 镜像生成相关的配置和脚本。主要包括各个镜像的 Dockerfile.in 文件。这些文件是生成 Dockerfile 的模板。**不过还没看懂是干嘛用的？**
 
 ## 6. lib包，特别重要
-包含了dbutil、ldap、spi、tcert、tls包，以及一些ca、client、server的配置、链接、处理异常的文件。
+含有项目的大多数代码，包含了dbutil、ldap、spi、tcert、tls包，以及一些ca、client、server的配置、链接、处理异常的文件。
 * dbutil包 <br>
 数据库相关操作，数据库包括SQLite、postgres、MySQL三种数据库。<br>
 * ldap包 <br>
@@ -67,14 +67,14 @@ ldap，轻量目录访问协议。配置、创建LDAP客户端，提供对用户
 **_tcert.go_:** 获取TCert，生成要包含在TCert中的加密扩展等。<br>
 **_util.go_:** 一些加密算法和一些标准的加解密操作（密钥的获取、解析等）；X509证书的获取、信息处理等。<br>
 * tls包 <br>
-和TLS相关的一些操作。
+包含服务器和客户端的TLS相关代码; TLS相关的一些操作。
 * ca <br>
 包括 _ca.go_ 、 _caconfig.go_ 文件。定义了ca的结构体；创建、初始化ca，获取ca证书（证书链），初始化用户注册表接口、注册签名者，加载用户列表等功能。
 * client <br>
-包括 _client.go_ 、 _clientconfig.go_ 、 _identity.go_ 文件。定义了client结构体；初始化
+包括 _client.go_ 、 _clientconfig.go_ 、 _identity.go_ 文件。定义了client结构体；初始化；含由clientconfig.go配置的主Client对象。
 * server <br>
 包括 _server.go_ 、 _serverauth.go_ 、 _serverconfig.go_ 、 _serverenroll.go_ 、 _servererrors.go_ 、 _serverregister.go_ 、
- _serverrevoke.go_ 、 _servercert.go_ 文件。
+ _serverrevoke.go_ 、 _servercert.go_ 文件。含由serverconfig.go配置的主服务器对象。
 * database <br>
 包括 _certdbaccessor.go_ 、 _dbaccessor.go_ 文件。
 * 其他 <br>
