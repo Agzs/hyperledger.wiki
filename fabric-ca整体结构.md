@@ -12,7 +12,7 @@ fabric-ca：即原先fabric v0.6中的 membersrvc，现独立成一个新的项�
 * init初始化函数，进行client配置
 * RunMain函数，fabric-ca-client主函数
 * checkAndEnableProfiling函数，检查FABRIC_CA_CLIENT_PROFILE_MODE环境变量，如果设置为“cpu”，则启用cpu分析; 如果将其设置为“heap”，则会启用堆分析<br>
-**`Fabric CA Client`**<br>
+* `Fabric CA Client`功能
    1. `Enrolling the bootstrap identity`<br>
    2. `Registering a new identity`<br>
    3. `Enrolling a peer identity`<br>
@@ -30,7 +30,7 @@ server端初始化配置、初始化指令、执行指令。
 基本上同client的main.go功能相同，只不过操作对象是server，此外该文件还含有一个getServer()函数，为init和start命令获取服务器。
 * start.go <br>
 初始化并启动server。<br>
-**`Fabric CA Server`**<br>
+* `Fabric CA Server`功能
    1. `Initializing the server`<br>
    2. `Starting the server`<br>
    3. `Configuring the database`<br>
@@ -55,40 +55,62 @@ server端初始化配置、初始化指令、执行指令。
 ## 6. lib包，特别重要
 包含了dbutil、ldap、spi、tcert、tls包，以及一些ca、client、server的配置、链接、处理异常的文件。
 * dbutil包 <br>
+数据库相关操作，数据库包括SQLite、postgres、MySQL三种数据库。<br>
 * ldap包 <br>
+ldap，轻量目录访问协议。配置、创建LDAP客户端，提供对用户及附属组(affiliation group)的增删改查功能。<br>
 * spi包 <br>
+affiliation.go: 定义了Affiliation接口，包括组名称Name及其父项Prekey这两个变量、及获取它们的方法。<br>
+userregistry.go: 定义了fabric-ca服务器使用的用户注册接口。<br>
 * tcert包 <br>
+api.go: 包含对TCert库API的输入和输出的定义。<br>
+keytree.go: KeyTree是派生密钥的树，该树是具有单个根密钥的派生密钥的层次结构。该树中的每个节点都有一个key和name，key是一些secret，name可能是公共的。 如果与节点相关联的secret是已知的，则如果节点的name已知，则可以导出其子树中每个节点的secret; 然而，无法导出不属于该子树的其他节点相关联的key。该数据结构有助于向审核员公布与任何节点相关联的secret，而不会让审核员访问树中的所有节点。<br>
+tcert.go: 获取TCert，生成要包含在TCert中的加密扩展等。<br>
+util.go: 一些加密算法和一些标准的加解密操作（密钥的获取、解析等）；X509证书的获取、信息处理等。<br>
 * tls包 <br>
+和TLS相关的一些操作。
 * ca <br>
+包括ca.go、caconfig.go文件。定义了ca的结构体；创建、初始化ca，获取ca证书（证书链），初始化用户注册表接口、注册签名者，加载用户列表等功能。
 * client <br>
+包括client.go、clientconfig.go、identity.go文件。定义了client结构体；初始化
 * server <br>
-
+包括server.go、serverauth.go、serverconfig.go、serverenroll.go、servererrors.go、serverregister.go、serverrevoke.go、servercert.go文件。
+* database <br>
+包括certdbaccessor.go、dbaccessor.go文件。
+* 其他 <br>
+signer.go：
+util.go：
 ## 7. release_notes包
-
-*   <br>
+一些日志记录，包括错误修复，文档和测试覆盖改进，基于用户反馈和更改UX改进，以解决各种静态扫描发现（未使用的代码，静态安全扫描，拼写，linting等），这个包基本没啥用？
 
 ## 8. scripts包
-
-*   <br>
+一些辅助脚本，多数为外部 Makefile 调用。
 
 ## 9. swagger包
-
-*   <br>
+仅包含swagger-fabric-ca.json文件，提供fabric-ca-server API，自动生成同步的在线文档;与 Fabric CA 服务端的所有通信，都是通过 REST API 进行的。
+* swagger <br>
+Swagger 文档提供了一个方法，使我们可以用指定的 JSON 或者 YAML 摘要来描述你的 API，包括了比如 names、order 等 API 信息。<br>
+官方介绍：Swagger是一个规范且完整的框架，提供描述、生产、消费和可视化RESTful Web Service。<br>
+专业角度：Swagger是由庞大工具集合支撑的形式化规范。这个集合涵盖了从终端用户接口、底层代码库到商业API管理的方方面面。<br>
 
 ## 10. testdata包
-
-*   <br>
+包含ca、rootca的配置信息，以及各种位数的加密算法的所需的参数、密钥等其他相关数据。
 
 ## 11. util包
-
+提供一些
 * mocks目录 <br>
 该目录下只有bccsp.go文件，模仿fabric/bccsp，区块链加密服务提供者（Blockchain Crypto Service Provider），提供一些密码学相关操作的实现，包括 Hash、签名、校验、加解密等。
 * 其他文件 <br>
-args.go：
-csp.go：
+args.go： 参数处理转换。<br>
+csp.go：处理一些和BCCSP相关的操作：初始化、配置、获取BCCSP;获取签名、请求密钥（对）、加载密钥等。<br>
 flag.go：
-struct.go：
-util.go：
+设置并处理一些字段标志，这些标志有：<br>
+&nbsp;&nbsp;&nbsp;&nbsp; “def” - 字段的默认值;<br>
+&nbsp;&nbsp;&nbsp;&nbsp; “opt” - 在命令行中使用的可选的一个字符短名称;<br>
+&nbsp;&nbsp;&nbsp;&nbsp; “help” - 在命令行上显示的帮助信息;<br>
+&nbsp;&nbsp;&nbsp;&nbsp; “skip” - skip字段。<br>
+struct.go：定义了filed结构体，filed是一个任意结构的filed。定义了ParseObj()函数，解析对象结构，回调每个字段的字段信息。
+定义了CopyMissingValues()函数，检查dst接口的缺失值。<br>
+util.go：读写文件；获取一些加密算法（ECDSA、RSA）的密钥，签名；编解码处理；http请求；证书字段处理；<br>
 
 ## 12. vendor包
 管理包依赖<br>
