@@ -1,6 +1,7 @@
 [Home](https://github.com/Agzs/Hyperledger/wiki)
 ## 文档说明
-[fabric-ca整体结构](https://github.com/Agzs/Hyperledger/wiki/fabric-ca%E6%95%B4%E4%BD%93%E7%BB%93%E6%9E%84)
+[fabric-ca整体结构](https://github.com/Agzs/Hyperledger/wiki/fabric-ca%E6%95%B4%E4%BD%93%E7%BB%93%E6%9E%84) <br>
+[fabric v1.0整体结构](https://github.com/Agzs/Hyperledger/wiki/fabric-v1.0-%E6%95%B4%E4%BD%93%E7%BB%93%E6%9E%84) <br>
 ## 代码注释
 [fabric-ca/api/client.go](https://github.com/Agzs/Hyperledger/wiki/fabric-ca--api--client.go%E6%B3%A8%E9%87%8A)
 ## 笔记
