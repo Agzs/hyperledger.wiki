@@ -21,7 +21,7 @@ fabric-ca：即原先fabric v0.6中的 membersrvc，现独立成一个新的项�
    6. `Enabling TLS`<br>
    7. `Contact specific CA instance`<br>
 ### fabric-ca-server
-含有server的config.go、init.go、main.go、start.go，还有个Apache v2.0 的license文件，**干啥用的？**
+含有server的config.go、init.go、main.go、start.go，还有个Apache v2.0 的license文件，Apache 2 许可文件。
 * config.go <br>
 定义了一些server端使用的变量、配置信息说明、初始化配置文件的函数configInit()和createDefaultConfigFile()、获取CA的函数getCAName（）。
 * init.go <br>
@@ -81,7 +81,14 @@ server端初始化配置、初始化指令、执行指令。
 
 ## 11. util包
 
-*   <br>
+* mocks目录 <br>
+该目录下只有bccsp.go文件，模仿fabric/bccsp，区块链加密服务提供者（Blockchain Crypto Service Provider），提供一些密码学相关操作的实现，包括 Hash、签名、校验、加解密等。
+* 其他文件 <br>
+args.go：
+csp.go：
+flag.go：
+struct.go：
+util.go：
 
 ## 12. vendor包
 管理包依赖<br>
@@ -92,6 +99,13 @@ server端初始化配置、初始化指令、执行指令。
 * 在GOROOT目录下查找 <br>
 
 ## 13. 其他文件
-
+根目录下的一些文件，包括一些说明文档、安装需求说明、License 信息文件等
 * Makefile文件 <br>
-*   <br>
+builds all targets and runs all tests/checks，执行测试、格式检查、安装依赖、生成镜像等操作。
+* README.md文件 <br>
+开发者帮助文档，项目的说明文件，包括一些有用的链接等。
+* docker-env.mk <br>
+被 Makefile 引用，生成 Docker 镜像时的环境变量。
+* git 相关文件 <br>
+ .gitignore：git 代码管理时候忽略的文件和目录，包括 build 和 bin 等中间生成路径。<br>
+ .gitreview：使用 git review 时候的配置，带有项目的仓库地址信息。<br>
