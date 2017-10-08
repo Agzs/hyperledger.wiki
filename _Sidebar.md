@@ -14,6 +14,8 @@
 
 #### [PBFT共识模块](https://github.com/Agzs/hyperledger/wiki/PBFT%E5%85%B1%E8%AF%86%E6%A1%86%E6%9E%B6)
 
+#### [Event](https://github.com/Agzs/hyperledger/wiki/Event)
+
 ## 笔记
 
 #### [Go & JSON](https://github.com/Agzs/Hyperledger/wiki/go%E8%AF%AD%E8%A8%80-%E4%B8%8E-JSON)
