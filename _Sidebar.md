@@ -16,6 +16,8 @@
 
 #### [Event](https://github.com/Agzs/hyperledger/wiki/Event)
 
+#### [拜占庭共识](https://github.com/Agzs/hyperledger/wiki/%E6%8B%9C%E5%8D%A0%E5%BA%AD%E5%85%B1%E8%AF%86)
+
 ## 笔记
 
 #### [Go & JSON](https://github.com/Agzs/Hyperledger/wiki/go%E8%AF%AD%E8%A8%80-%E4%B8%8E-JSON)
