@@ -26,7 +26,7 @@
 
 [Go & JSON](https://github.com/Agzs/Hyperledger/wiki/go%E8%AF%AD%E8%A8%80-%E4%B8%8E-JSON)
 
-[Comma-ok断言]()
+[Comma-ok断言](https://github.com/Agzs/hyperledger/wiki/Comma-ok%E6%96%AD%E8%A8%80)
 
 ## Environment
 
