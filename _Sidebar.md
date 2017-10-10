@@ -18,6 +18,8 @@
 
 [fabric v0.6 startup](https://github.com/Agzs/hyperledger/wiki/fabric-v0.6-startup)
 
+[fabric v0.6 实际入口serve()函数](https://github.com/Agzs/hyperledger/wiki/fabric-v0.6-%E5%AE%9E%E9%99%85%E5%85%A5%E5%8F%A3serve()%E5%87%BD%E6%95%B0)
+
 [接口与实现](https://github.com/Agzs/hyperledger/wiki/%E6%8E%A5%E5%8F%A3%E4%B8%8E%E5%AE%9E%E7%8E%B0)
 
 [PBFT共识模块](https://github.com/Agzs/hyperledger/wiki/PBFT%E5%85%B1%E8%AF%86%E6%A1%86%E6%9E%B6)
