@@ -8,6 +8,8 @@
 
 [fabric v0.6整体结构](https://github.com/Agzs/Hyperledger/wiki/fabric-v0.6-%E6%95%B4%E4%BD%93%E7%BB%93%E6%9E%84)
 
+[fabric协议规范](https://github.com/Agzs/hyperledger/wiki/Fabric%E5%8D%8F%E8%AE%AE%E8%A7%84%E8%8C%83)
+
 ## 代码注释
 
 [fabric-ca/api/client.go](https://github.com/Agzs/Hyperledger/wiki/fabric-ca--api--client.go%E6%B3%A8%E9%87%8A)
