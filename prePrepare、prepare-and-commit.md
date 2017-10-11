@@ -1,5 +1,6 @@
-在serve()函数中提到的NewPeerWithEngine()>>engFactory(peer)<=>GetEngine(peer)中，该函数位于engine.go中，for循环不断通过engine.consensusFan.GetOutChannel()
-从messageFan中获取msg，然后通过engine.consenter.RecvMsg(msg.Msg, msg.Sender)发送出去,该函数实际上由externalEventReceiver实现。
+## 待完善。。。。。。
+## 事件来源
+在serve()函数中提到的`NewPeerWithEngine()` >> `engFactory(peer)<=>GetEngine(peer)`中，该函数位于`engine.go`中，`for`循环不断通过`engine.consensusFan.GetOutChannel()`从`messageFan`中获取`msg`，然后通过`engine.consenter.RecvMsg(msg.Msg, msg.Sender)`发送出去,该函数实际上由`externalEventReceiver`实现。
 ```go
 // RecvMsg is called by the stack when a new message is received
 func (eer *externalEventReceiver) RecvMsg(ocMsg *pb.Message, senderHandle *pb.PeerID) error {
@@ -12,15 +13,16 @@ func (eer *externalEventReceiver) RecvMsg(ocMsg *pb.Message, senderHandle *pb.Pe
 ```
 注意到，该函数是将batchMessageEvent发送到err.manager.Queue()中。
 
-在obcBatch初始化时通过goroutine调用managerImpl.eventLoop()，最终会调用obcBatch.ProcessEvent()。
-在obcBatch.ProcessEvent()函数中，通过`switch et := event.(type)` 分支处理events：
+## 事件处理
+* 在`obcBatch`初始化时通过`goroutine`调用`managerImpl.eventLoop()`，最终会调用`obcBatch.ProcessEvent()`。
+* 在`obcBatch.ProcessEvent()`函数中，通过`switch et := event.(type)` 分支处理`events`：
 ### 1、batchMessageEvent
 ```go
 case batchMessageEvent:
 		ocMsg := et
 		return op.processMessage(ocMsg.msg, ocMsg.sender)
 ```
-注意到，该分支会调用obcBatch.processMessage(batchMessageEvent.msg, batchMessageEvent.sender)
+注意到，该分支会调用`obcBatch.processMessage(batchMessageEvent.msg, batchMessageEvent.sender)`
 ```go
 func (op *obcBatch) processMessage(ocMsg *pb.Message, senderHandle *pb.PeerID) events.Event {
 	if ocMsg.Type == pb.Message_CHAIN_TRANSACTION {
@@ -66,17 +68,17 @@ func (op *obcBatch) processMessage(ocMsg *pb.Message, senderHandle *pb.PeerID) e
 }
 ```
 注意到：
-* 1.1 消息是`Message_CHAIN_TRANSACTION`，将消息的`payload`封装成`Request`，交由`submitToLeader(req)`处理，经过广播等处理，
-submitToLeader(req) >> leaderProcReq(req) >> sendBatch() 最终返回events.Event类型的`RequestBatch`，这个事件在pbft.ProcessEvent(event)中处理。
+* 1.1 消息是`Message_CHAIN_TRANSACTION`，将消息的`payload`封装成`Request`，交由`submitToLeader(req)`处理，经过广播等操作，
+`submitToLeader(req)` >> `leaderProcReq(req)` >> `sendBatch()` 最终返回`events.Event`类型的`RequestBatch`，这个事件在`pbft.ProcessEvent(event)`中处理。
 * 1.2 消息是`Message_CONSENSUS`，进行分支：
-    * 1.2.1 req，最终会调用leaderProcReq(req)，后期同`Message_CHAIN_TRANSACTION`
-	* 1.2.2 pbftMsg，经过处理，最终返回`pbftMessageEvent`，这个事件在pbft.ProcessEvent(event)中处理。
+    * 1.2.1 `req`，最终会调用`leaderProcReq(req)`，后期同`Message_CHAIN_TRANSACTION`
+    * 1.2.2 `pbftMsg`，经过处理，最终返回`pbftMessageEvent`，这个事件在`pbft.ProcessEvent(event)`中处理。
 
-### 2、default，会执行pbft.ProcessEvent(event)
+### 2、default，会执行`pbft.ProcessEvent(event)`
 在该函数中通过`switch et := e.(type)`进行分支操作：
 
 ### 2.1 pbftMessageEvent
-它会执行next, err := instance.recvMsg(msg.msg, msg.sender)，该函数如下：
+它会执行`next, err := instance.recvMsg(msg.msg, msg.sender)`，该函数如下：
 ```go
 func (instance *pbftCore) recvMsg(msg *Message, senderID uint64) (interface{}, error) {
 	if reqBatch := msg.GetRequestBatch(); reqBatch != nil {
@@ -123,10 +125,10 @@ func (instance *pbftCore) recvMsg(msg *Message, senderID uint64) (interface{}, e
 	return nil, fmt.Errorf("Invalid message: %v", msg)
 }
 ```
-从代码可以看出，该函数返回各种类型的时间，供pbft.ProcessEvent(event)
+从代码可以看出，该函数返回各种类型的时间，供`pbft.ProcessEvent(event)`处理。
 
 #### 2.2、RequestBatch
-它会执行recvRequestBatch(reqBatch)，进一步调用sendPrePrepare(reqBatch, digest)
+它会执行`recvRequestBatch(reqBatch)`，进一步调用`sendPrePrepare(reqBatch, digest)`
 ```go
 func (instance *pbftCore) sendPrePrepare(reqBatch *RequestBatch, digest string) {
 	...
@@ -148,13 +150,13 @@ func (instance *pbftCore) sendPrePrepare(reqBatch *RequestBatch, digest string) 
 }
 ```
 注意到：
-* 1） 初始化PrePrepare，虽然赋值给cert的成员变量prePrepare，但是没起到任何作用，真正起作用的是作为innerBroadcast()的参数，广播出去。
-* 2）innerBroadcast()会随机模拟byzantine fault节点，正常节点会进一步调用`instance.consumer.broadcast(msgRaw)`
-(该函数由obcBatch实现)，最终调用broadcaster.send()实现广播。
-* 3）调用instance.maybeSendCommit(digest, instance.view, n)，因为if条件不成立，没有进行实质性操作。
+* 1） 初始化`PrePrepare`，赋值给`cert`的成员变量`prePrepare`(指针赋值)，同时作为`innerBroadcast()`的参数，广播出去。
+* 2）`innerBroadcast()`会随机模拟`byzantine fault`节点，正常节点会进一步调用`instance.consumer.broadcast(msgRaw)`
+(该函数由`obcBatch`实现)，最终调用`broadcaster.send()`实现广播。
+* 3）调用`instance.maybeSendCommit(digest, instance.view, n)`，因为if条件不成立，没有进行实质性操作。
 
 #### 2.3、PrePrepare
-它会执行recvPrePrepare(prePrepare)
+它会执行`recvPrePrepare(prePrepare)`
 ```go
 func (instance *pbftCore) recvPrePrepare(preprep *PrePrepare) error {
     ...
@@ -176,12 +178,12 @@ func (instance *pbftCore) recvPrePrepare(preprep *PrePrepare) error {
 }
 ```
 从函数可看出：
-* 1）初始化Prepare，并作为recvPrepare()和innerBroadcast()的参数。
-* 2）recvPrepare()对prepare进行验证，调用instance.maybeSendCommit(prep.BatchDigest, prep.View, prep.SequenceNumber)，在Prepare中介绍。
-* 3）innerBroadcast()同2.1（2）
+* 1）初始化`Prepare`，并作为`recvPrepare()`和`innerBroadcast()`的参数。
+* 2）`recvPrepare()`对`prepare`进行验证，调用`instance.maybeSendCommit(prep.BatchDigest, prep.View, prep.SequenceNumber)`，在`Prepare`中介绍。
+* 3）`innerBroadcast()`同2.1（2）
 
 ### 2.4、Prepare
-它会执行instance.recvPrepare(prepare),调用instance.maybeSendCommit(prep.BatchDigest, prep.View, prep.SequenceNumber)
+它会执行`instance.recvPrepare(prepare)`,调用`instance.maybeSendCommit(prep.BatchDigest, prep.View, prep.SequenceNumber)`
 ```go
 func (instance *pbftCore) maybeSendCommit(digest string, v uint64, n uint64) error {
 	cert := instance.getCert(v, n)
@@ -201,13 +203,13 @@ func (instance *pbftCore) maybeSendCommit(digest string, v uint64, n uint64) err
 	return nil
 }
 ```
-注意到，在RequestBatch虽然有被调用，但是因为条件不成立，所以无法进入if分支。在接收到prePrepare和prepare后，条件成立，进入if分支。
-* 1）初始化commit，且仅同一个prepare只初始化一次。
-* 2）调用instance.recvCommit(commit)，在Commit中讲解。
-* 3）innerBroadcast()同2.1（2）
+注意到，在`RequestBatch`虽然有被调用，但是因为条件不成立，所以无法进入`if`分支。在接收到`prePrepare`和`prepare`后，条件成立，进入`if`分支。
+* 1）初始化`commit`，且仅同一个`prepare`只初始化一次。
+* 2）调用`instance.recvCommit(commit)`，在`Commit`中讲解。
+* 3）`innerBroadcast()`同2.1（2）
 
 ### 2.5、Commit
-它会执行instance.recvCommit(commit)，进一步调用instance.committed(commit.BatchDigest, commit.View, commit.SequenceNumber)
+它会执行`instance.recvCommit(commit)`，进一步调用`instance.committed(commit.BatchDigest, commit.View, commit.SequenceNumber)`
 ```go
 func (instance *pbftCore) committed(digest string, v uint64, n uint64) bool {
 	if !instance.prepared(digest, v, n) {
@@ -236,7 +238,7 @@ func (instance *pbftCore) intersectionQuorum() int {
 	return (instance.N + instance.f + 2) / 2
 }
 ```
-从代码可以看出，通过cert中保存的commit判定最终是否committed。cert的结构如下：
+从代码可以看出，通过`cert`中保存的`commit`判定最终是否`committed`。`cert`的结构如下：
 ```go
 ype msgCert struct {
 	digest      string
