@@ -77,7 +77,7 @@ func (op *obcBatch) processMessage(ocMsg *pb.Message, senderHandle *pb.PeerID) e
 ### 2、default，会执行`pbft.ProcessEvent(event)`
 在该函数中通过`switch et := e.(type)`进行分支操作：
 
-### 2.1 pbftMessageEvent
+#### 2.1 pbftMessageEvent
 它会执行`next, err := instance.recvMsg(msg.msg, msg.sender)`，该函数如下：
 ```go
 func (instance *pbftCore) recvMsg(msg *Message, senderID uint64) (interface{}, error) {
@@ -182,7 +182,7 @@ func (instance *pbftCore) recvPrePrepare(preprep *PrePrepare) error {
 * 2）`recvPrepare()`对`prepare`进行验证，调用`instance.maybeSendCommit(prep.BatchDigest, prep.View, prep.SequenceNumber)`，在`Prepare`中介绍。
 * 3）`innerBroadcast()`同2.1（2）
 
-### 2.4、Prepare
+#### 2.4、Prepare
 它会执行`instance.recvPrepare(prepare)`,调用`instance.maybeSendCommit(prep.BatchDigest, prep.View, prep.SequenceNumber)`
 ```go
 func (instance *pbftCore) maybeSendCommit(digest string, v uint64, n uint64) error {
@@ -208,7 +208,7 @@ func (instance *pbftCore) maybeSendCommit(digest string, v uint64, n uint64) err
 * 2）调用`instance.recvCommit(commit)`，在`Commit`中讲解。
 * 3）`innerBroadcast()`同2.1（2）
 
-### 2.5、Commit
+#### 2.5、Commit
 它会执行`instance.recvCommit(commit)`，进一步调用`instance.committed(commit.BatchDigest, commit.View, commit.SequenceNumber)`
 ```go
 func (instance *pbftCore) committed(digest string, v uint64, n uint64) bool {
