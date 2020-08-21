@@ -30,11 +30,13 @@
 
 [拜占庭共识](https://github.com/Agzs/hyperledger/wiki/%E6%8B%9C%E5%8D%A0%E5%BA%AD%E5%85%B1%E8%AF%86)
 
-## 笔记
+## go笔记
 
 [Go & JSON](https://github.com/Agzs/Hyperledger/wiki/go%E8%AF%AD%E8%A8%80-%E4%B8%8E-JSON)
 
 [Comma-ok断言](https://github.com/Agzs/hyperledger/wiki/Comma-ok%E6%96%AD%E8%A8%80)
+
+[go项目包管理](https://github.com/Agzs/hyperledger/wiki/go%E9%A1%B9%E7%9B%AE%E5%8C%85%E7%AE%A1%E7%90%86)
 
 ## Environment
 
